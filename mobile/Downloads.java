@@ -1,0 +1,73 @@
+package app.tape.mobile;
+import android.app.*;
+import android.os.*;
+import android.content.*;
+import android.net.Uri;
+import java.util.*;
+import java.io.*;
+import java.net.*;
+import org.json.*;
+
+public class Downloads extends Service {
+ static volatile boolean active;
+ static volatile String status="";
+ volatile boolean cancelled;
+ volatile HttpURLConnection current;
+ Notification notice(String text){
+  Intent open=new Intent(this,Home.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+  PendingIntent stop=PendingIntent.getService(this,9,new Intent(this,Downloads.class).setAction("stop"),PendingIntent.FLAG_IMMUTABLE);
+  return new Notification.Builder(this,"imports").setSmallIcon(R.drawable.play).setContentTitle("TAPE • Загрузка").setContentText(text)
+    .setContentIntent(PendingIntent.getActivity(this,7,open,PendingIntent.FLAG_IMMUTABLE)).setOngoing(true)
+    .addAction(android.R.drawable.ic_delete,"Отмена",stop).build();
+ }
+ public IBinder onBind(Intent i){return null;}
+ public int onStartCommand(Intent i,int flags,int id){
+  if(i==null||"stop".equals(i.getAction())){cancelled=true;if(!active)stopSelf();return START_NOT_STICKY;}
+  if(active)return START_NOT_STICKY;
+  getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("imports","Загрузки",NotificationManager.IMPORTANCE_LOW));
+  active=true;cancelled=false;startForeground(21,notice("Подключение…"));
+  new Thread(()->run(i.getStringArrayListExtra("urls"),i.getStringExtra("name"))).start();
+  return START_NOT_STICKY;
+ }
+ public void onTimeout(int id,int type){cancelled=true;stopSelf();}
+ String existing(String url)throws Exception{
+  synchronized(Store.class){
+   JSONArray songs=Store.db.getJSONArray("Songs");
+   for(int j=0;j<songs.length();j++){JSONObject t=songs.getJSONObject(j);if(url.equals(t.optString("Url")))return t.getString("Id");}
+  }
+  return null;
+ }
+ void run(ArrayList<String> urls,String name){
+  int n=0,added=0,skipped=0;String reason="";
+  JSONArray ids=new JSONArray();
+  try{
+   for(String url:new LinkedHashSet<>(urls)){
+    if(cancelled)break;
+    status="Загрузка "+(++n)+" / "+urls.size();
+    getSystemService(NotificationManager.class).notify(21,notice(status));
+    try{
+     String known=existing(url);
+     if(known!=null){ids.put(known);skipped++;continue;}
+     current=Store.connect(url);
+     String type=current.getContentType();
+     if(type!=null&&type.toLowerCase(Locale.ROOT).startsWith("text/"))throw new IOException("Нужна ссылка на аудиофайл");
+     if(current.getContentLengthLong()>536870912L)throw new IOException("Лимит 512 МБ");
+     String filename=Uri.parse(url).getLastPathSegment();
+     try(InputStream in=new FilterInputStream(current.getInputStream()){
+       public int read(byte[] b,int off,int len)throws IOException{if(cancelled)throw new IOException();return super.read(b,off,len);}
+     }){Store.add(in,filename==null?"Audio":filename,url);}
+     ids.put(existing(url));added++;
+    }catch(Exception e){reason=e instanceof IOException&&e.getMessage()!=null&&e.getMessage().matches("HTTP [0-9]+|Нужна ссылка на аудиофайл|Лимит 512 МБ")?e.getMessage():"Проверьте сеть и формат файла";}
+    finally{if(current!=null)current.disconnect();current=null;}
+   }
+   if(!name.isEmpty()&&ids.length()>0)synchronized(Store.class){
+    JSONArray lists=Store.db.getJSONArray("Lists");
+    lists.put(new JSONObject().put("Name",name).put("Ids",ids));Store.save();Store.rev++;
+   }
+  }catch(Exception e){reason="Не удалось создать плейлист";}
+  finally{
+   synchronized(Store.class){Store.message=(cancelled?"Отменено. ":"")+"Добавлено: "+added+(skipped>0?" · Уже есть: "+skipped:"")+(reason.isEmpty()||cancelled?"":" · "+reason);}
+   status="";active=false;stopForeground(true);stopSelf();
+  }
+ }
+}

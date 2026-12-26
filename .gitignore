@@ -1,0 +1,8 @@
+/android/
+/android-signing/
+/apkbuild/
+*.p12
+*.jks
+*.zip
+local.properties
+.env
