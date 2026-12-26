@@ -1,0 +1,251 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="TAPE 3.3   /   Музыка" WindowStartupLocation="CenterScreen" WindowStyle="None" Width="1152" Height="754" MinWidth="938" MinHeight="648" Background="{DynamicResource t0B0B0C}" Foreground="{DynamicResource tF5F2EB}" FontFamily="Consolas" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+ <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/></shell:WindowChrome.WindowChrome>
+ <Window.Resources>
+  <SolidColorBrush x:Key="t0B0B0C" Color="#0B0B0C"/>
+  <SolidColorBrush x:Key="tF5F2EB" Color="#F5F2EB"/>
+  <SolidColorBrush x:Key="hot" Color="#FF713C"/>
+  <SolidColorBrush x:Key="muted" Color="#99999E"/>
+  <SolidColorBrush x:Key="line" Color="#29292B"/>
+  <SolidColorBrush x:Key="tC3C2C0" Color="#C3C2C0"/>
+  <SolidColorBrush x:Key="t86513D" Color="#86513D"/>
+  <SolidColorBrush x:Key="tF2EEE9" Color="#F2EEE9"/>
+  <SolidColorBrush x:Key="t151517" Color="#151517"/>
+  <SolidColorBrush x:Key="t323235" Color="#323235"/>
+  <SolidColorBrush x:Key="t96442C" Color="#96442C"/>
+  <SolidColorBrush x:Key="tCC623A" Color="#CC623A"/>
+  <SolidColorBrush x:Key="t39393B" Color="#39393B"/>
+  <SolidColorBrush x:Key="t111112" Color="#111112"/>
+  <SolidColorBrush x:Key="t4C4C50" Color="#4C4C50"/>
+  <SolidColorBrush x:Key="t363638" Color="#363638"/>
+  <SolidColorBrush x:Key="t151516" Color="#151516"/>
+  <SolidColorBrush x:Key="t100D0B" Color="#100D0B"/>
+  <SolidColorBrush x:Key="tF1EEE9" Color="#F1EEE9"/>
+  <SolidColorBrush x:Key="t232325" Color="#232325"/>
+  <SolidColorBrush x:Key="t19191B" Color="#19191B"/>
+  <SolidColorBrush x:Key="t281B16" Color="#281B16"/>
+  <SolidColorBrush x:Key="t553023" Color="#553023"/>
+  <SolidColorBrush x:Key="t0F0F10" Color="#0F0F10"/>
+  <SolidColorBrush x:Key="t38383B" Color="#38383B"/>
+  <SolidColorBrush x:Key="t8E8E94" Color="#8E8E94"/>
+  <SolidColorBrush x:Key="t0A0A0B" Color="#0A0A0B"/>
+  <SolidColorBrush x:Key="t343437" Color="#343437"/>
+  <SolidColorBrush x:Key="tC0BEBB" Color="#C0BEBB"/>
+  <SolidColorBrush x:Key="tF3F1EF" Color="#F3F1EF"/>
+  <SolidColorBrush x:Key="t88888E" Color="#88888E"/>
+  <SolidColorBrush x:Key="t313133" Color="#313133"/>
+  <SolidColorBrush x:Key="t96969B" Color="#96969B"/>
+  <SolidColorBrush x:Key="tBEBBBC" Color="#BEBBBC"/>
+  <SolidColorBrush x:Key="tBDBBB9" Color="#BDBBB9"/>
+  <SolidColorBrush x:Key="tA6A6A9" Color="#A6A6A9"/>
+  <SolidColorBrush x:Key="t2A2A2D" Color="#2A2A2D"/>
+  <SolidColorBrush x:Key="tF2F0EB" Color="#F2F0EB"/>
+  <SolidColorBrush x:Key="tB2B0B0" Color="#B2B0B0"/>
+  
+<Style TargetType="Button">
+   <Setter Property="Foreground" Value="{DynamicResource tC3C2C0}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Padding" Value="10,7"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="bg" CornerRadius="{DynamicResource corner}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/></Border>
+    <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource hot}"/><Setter TargetName="bg" Property="Opacity" Value="0.86"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Opacity" Value="0.6"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource t86513D}"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value="0.45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+    <Setter Property="Foreground" Value="{DynamicResource tF2EEE9}"/><Setter Property="Background" Value="{DynamicResource t151517}"/><Setter Property="BorderBrush" Value="{DynamicResource t323235}"/><Setter Property="CaretBrush" Value="{DynamicResource hot}"/><Setter Property="SelectionBrush" Value="{DynamicResource t96442C}"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="11,6"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="box" CornerRadius="{DynamicResource corner}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"><ScrollViewer x:Name="PART_ContentHost" Margin="1"/></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource tCC623A}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Slider"><Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="26"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Background="Transparent"><Border Height="4" Background="{DynamicResource t39393B}"/>
+    <Track x:Name="PART_Track" VerticalAlignment="Center" Height="14">
+    <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate><Border Height="4" Background="{DynamicResource hot}"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+    <Track.Thumb><Thumb Width="9"><Thumb.Template><ControlTemplate><Border Background="{DynamicResource hot}" Height="13"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+    </Track></Grid>
+   </ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ScrollBar"><Setter Property="Width" Value="7"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="{DynamicResource t111112}"><Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate><Border Background="{DynamicResource t4C4C50}" CornerRadius="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="rim" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="BorderBrush" Value="{DynamicResource t363638}"/><Setter Property="Background" Value="{DynamicResource t151516}"/></Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="{DynamicResource hot}"/><Setter Property="Foreground" Value="{DynamicResource t100D0B}"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style x:Key="cap" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{DynamicResource muted}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="{DynamicResource tF1EEE9}"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+   <Border x:Name="row" Background="Transparent" BorderBrush="{DynamicResource t232325}" BorderThickness="0,0,0,1"><ContentPresenter/></Border>
+   <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource t19191B}"/></Trigger>
+   <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource t281B16}"/><Setter TargetName="row" Property="BorderBrush" Value="{DynamicResource t553023}"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Border BorderBrush="{DynamicResource t363638}" BorderThickness="1">
+ <Grid><Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="79"/><RowDefinition Height="*"/><RowDefinition Height="97"/><RowDefinition Height="32"/></Grid.RowDefinitions>
+ <Border x:Name="Header" BorderBrush="{DynamicResource line}" BorderThickness="0,0,0,1" Background="{DynamicResource t0F0F10}">
+  <DockPanel Margin="29,0,12,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Path x:Name="Logo" Fill="{DynamicResource hot}" Data="M0,10h4v12h-4z M7,4h4v24h-4z M14,0h4v32h-4z M21,7h4v18h-4z M28,12h4v8h-4z"/>
+    <TextBlock x:Name="Brand" Text="TAPE" FontWeight="Bold" FontSize="28" Margin="13,0,0,0"/><TextBlock x:Name="Slashes" Text=" //" FontSize="22" Foreground="{DynamicResource hot}" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <Button x:Name="Lyrics" Content="Текст" ToolTip="Текст песни и караоке  ·  F6"/><Button x:Name="Browse" Content="Онлайн" ToolTip="Открыть ленту или поиск на площадке"/><Button x:Name="Fx" ToolTip="Аудиоэффекты и наборы  ·  F2" Content="FX  Эффекты"/><Button x:Name="Settings" Content="Оформление" ToolTip="Цвет, ASCII и автоматизация  ·  F3"/><Button x:Name="Stats" Content="▥  Статистика" ToolTip="Статистика  ·  Ctrl+H"/><Button x:Name="Help" Margin="4,0,15,0" Content="[ ? ]" ToolTip="Управление  ·  F1"/>
+    <Border Width="1" Height="20" Background="{DynamicResource t38383B}" Margin="0,0,15,0"/>
+    <Button x:Name="Min" Content="─"/><Button x:Name="Max" Content="□"/><Button x:Name="Quit" Content="×" FontSize="19"/>
+   </StackPanel>
+   <Grid/>
+  </DockPanel>
+ </Border>
+ <Grid Grid.Row="1" Margin="29,19,29,18">
+  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <TextBox x:Name="Link" Padding="42,6,10,6" ToolTip="Ссылка на трек, плейлист или прямой аудиофайл  ·  Ctrl+L"/>
+  <TextBlock x:Name="Prompt" Text="&gt;_" Foreground="{DynamicResource hot}" IsHitTestVisible="False" Margin="14,0" FontWeight="Bold" VerticalAlignment="Center"/>
+  <TextBlock x:Name="LinkHint" TextTrimming="CharacterEllipsis" Text="Вставьте ссылку на трек или плейлист" Foreground="{DynamicResource t8E8E94}" VerticalAlignment="Center" Margin="44,0,0,0" IsHitTestVisible="False"/>
+  <Button x:Name="Kind" Grid.Column="1" Style="{StaticResource rim}" Width="125" Margin="10,0,0,0" ToolTip="Выбрать тип импорта"/>
+  <Button x:Name="Import" Grid.Column="2" Style="{StaticResource primary}" Content="+  Добавить" Width="132" Margin="10,0,0,0"/>
+  <Button x:Name="Files" Grid.Column="3" Style="{StaticResource rim}" Content="↑  Файлы" Width="112" Margin="10,0,0,0" ToolTip="Аудио или M3U8  ·  Ctrl+O"/>
+ </Grid>
+ <Grid Grid.Row="2" Margin="29,5,29,20">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="35*"/><ColumnDefinition Width="65*"/></Grid.ColumnDefinitions>
+  <Grid Margin="0,0,27,0">
+   <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition/><RowDefinition Height="87"/></Grid.RowDefinitions>
+   <DockPanel><TextBlock x:Name="Mode" Text="//  СЕЙЧАС ИГРАЕТ" FontWeight="Bold" Foreground="{DynamicResource hot}" VerticalAlignment="Center" FontSize="13"/>
+    <Button x:Name="ArtMode" Padding="6,3" Content="[ ASCII ]" HorizontalAlignment="Right" FontSize="12" ToolTip="Степень ASCII  ·  0, 50 или 100%"/>
+   </DockPanel>
+   <Border Grid.Row="1" Background="{DynamicResource t0A0A0B}" BorderBrush="{DynamicResource t343437}" BorderThickness="1" Margin="0,7,0,0">
+    <Image x:Name="Art" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+   <StackPanel Grid.Row="2" Margin="0,12,0,0">
+    <TextBlock x:Name="TitleText" FontFamily="{DynamicResource titleFont}" FontWeight="SemiBold" FontSize="23" TextTrimming="CharacterEllipsis"/>
+    <TextBlock x:Name="ArtistText" Foreground="{DynamicResource tC0BEBB}" FontSize="15" Margin="0,3,0,6" TextTrimming="CharacterEllipsis"/>
+    <TextBlock x:Name="Origin" Foreground="{DynamicResource hot}" FontSize="12" TextTrimming="CharacterEllipsis" Cursor="Hand"/>
+   </StackPanel>
+  </Grid>
+  <Border x:Name="PlaylistPanel" Grid.Column="1" BorderBrush="{DynamicResource line}" BorderThickness="1,0,0,0" Padding="26,0,0,0">
+   <Grid><Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="58"/><RowDefinition Height="30"/><RowDefinition/><RowDefinition Height="42"/></Grid.RowDefinitions>
+    <DockPanel>
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+      <Button x:Name="Filter" FontSize="13" Padding="6,5" ToolTip="Отметить плейлисты для совместного воспроизведения  ·  F4"/>
+      <Button x:Name="Queue" Content="Очередь  0" FontSize="13" ToolTip="Временный плейлист  ·  Ctrl+Q"/>
+      <Button x:Name="NewList" Content="+" FontSize="20" Padding="9,1" ToolTip="Новый плейлист"/>
+     </StackPanel>
+     <Button x:Name="Lists" ToolTip="Открыть плейлисты  ·  F5" Padding="1,0,8,0" HorizontalAlignment="Left" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource tF3F1EF}"><TextBlock x:Name="ListTitle" Text="Медиатека  ▾" TextTrimming="CharacterEllipsis"/></Button>
+    </DockPanel>
+    <Grid Grid.Row="1" Margin="0,10,0,8"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="Search" FontSize="13" Padding="31,5,27,5"/>
+     <TextBlock x:Name="Slash" Text="/" FontSize="18" Margin="12,0" VerticalAlignment="Center" Foreground="{DynamicResource hot}" IsHitTestVisible="False"/>
+     <TextBlock x:Name="SearchHint" Text="Поиск по трекам, платформам и жанрам" FontSize="13" Foreground="{DynamicResource t88888E}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="34,0,12,0" IsHitTestVisible="False"/>
+     <Button x:Name="Clear" Content="×" HorizontalAlignment="Right" Padding="7,0" FontSize="17" Visibility="Collapsed"/>
+     <Button x:Name="Sort" Grid.Column="1" Style="{StaticResource rim}" Content="↕  Порядок" FontSize="13" Margin="10,0,0,0" MinWidth="117"/>
+    </Grid>
+    <Grid Grid.Row="2" Margin="0,0,7,0"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="0.53*"/><ColumnDefinition Width="0.55*"/><ColumnDefinition Width="56"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+     <TextBlock Text="#" Style="{StaticResource cap}" HorizontalAlignment="Center"/>
+     <TextBlock Grid.Column="1" Text="ТРЕК / АРТИСТ" Style="{StaticResource cap}"/><TextBlock Grid.Column="2" Text="ЖАНР" Style="{StaticResource cap}"/><TextBlock Grid.Column="3" Text="ИСТОЧНИК" Style="{StaticResource cap}"/><TextBlock Grid.Column="4" Text="ВРЕМЯ" Style="{StaticResource cap}" HorizontalAlignment="Right"/>
+    </Grid>
+    <ListBox Grid.Row="3" x:Name="Tracks" Background="Transparent" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource t313133}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+     <ListBox.ItemTemplate><DataTemplate>
+      <Grid Height="58" Cursor="Hand" Background="Transparent"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="0.53*"/><ColumnDefinition Width="0.55*"/><ColumnDefinition Width="56"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+       <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">
+        <TextBlock.Style><Style TargetType="TextBlock">
+          <Setter Property="Text" Value="{Binding Index}"/><Setter Property="Foreground" Value="{Binding Tint}"/>
+          <Style.Triggers>
+           <DataTrigger Binding="{Binding IsMouseOver,RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+            <Setter Property="Text" Value="▶"/><Setter Property="Foreground" Value="{DynamicResource hot}"/>
+           </DataTrigger>
+          </Style.Triggers>
+        </Style></TextBlock.Style>
+       </TextBlock>
+       <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+        <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" FontWeight="SemiBold" FontFamily="{DynamicResource titleFont}" Foreground="{Binding Ink}" FontSize="15" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding Artist}" FontSize="12" Margin="0,3,0,0" Foreground="{DynamicResource t96969B}" TextTrimming="CharacterEllipsis"/></StackPanel>
+       <TextBlock Grid.Column="2" Text="{Binding Genre}" ToolTip="{Binding Genre}" Foreground="{DynamicResource tBEBBBC}" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Grid.Column="3" Text="{Binding Source}" ToolTip="{Binding Url}" Foreground="{DynamicResource tBEBBBC}" FontSize="12" VerticalAlignment="Center" Margin="0,0,4,0" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Grid.Column="4" Text="{Binding Time}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource tBDBBB9}"/>
+       <Button Grid.Column="5" Content="···" Tag="More" Padding="3,6" Margin="4,8,0,8" ToolTip="В очередь, в плейлист, изменить…"/>
+      </Grid>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Grid.Row="3" x:Name="Empty" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource tA6A6A9}" VerticalAlignment="Center" Margin="22" LineHeight="23" IsHitTestVisible="False"/>
+    <DockPanel Grid.Row="4" Margin="0,8,0,0">
+     <Button x:Name="Export" DockPanel.Dock="Right" Style="{StaticResource rim}" Content="↓  Экспорт" FontSize="13"/>
+     <Button x:Name="DeleteMix" DockPanel.Dock="Right" Padding="5,4" Margin="0,0,5,0" ToolTip="Удалить этот плейлист" Visibility="Collapsed"/>
+     <Button x:Name="Actions" DockPanel.Dock="Right" Content="···" Margin="0,0,6,0" ToolTip="Действия с плейлистом"/>
+     <Button x:Name="Albums" Style="{StaticResource rim}" Padding="7,4" Margin="0,0,10,0" FontSize="13" ToolTip="Все плейлисты  ·  F5"/>
+     <TextBlock x:Name="Total" Style="{StaticResource cap}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </Grid>
+  </Border>
+<Border x:Name="SongPanel" Grid.Column="1" Visibility="Collapsed" BorderBrush="{DynamicResource line}" BorderThickness="1,0,0,0" Padding="26,0,0,0" Background="{DynamicResource t0B0B0C}">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="36"/><RowDefinition Height="*"/><RowDefinition Height="39"/><RowDefinition Height="43"/></Grid.RowDefinitions>
+    <DockPanel>
+     <Button x:Name="SongClose" DockPanel.Dock="Right" Content="← К списку" FontSize="13" Padding="7,4" ToolTip="Вернуться к плейлисту  ·  Esc"/>
+     <TextBlock x:Name="SongName" TextTrimming="CharacterEllipsis" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <DockPanel Grid.Row="1">
+     <Button x:Name="SongFind" DockPanel.Dock="Right" Content="Найти текст" Padding="7,3" ToolTip="Поиск по исполнителю и названию в LRCLIB"/>
+     <TextBlock x:Name="SongType" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource hot}" VerticalAlignment="Center"/>
+    </DockPanel>
+    <Grid Grid.Row="2" Margin="0,9,0,4">
+     <ScrollViewer x:Name="SongScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="Transparent" Focusable="False">
+      <StackPanel x:Name="SongLines" Margin="3,10,14,20"/>
+     </ScrollViewer>
+     <TextBox x:Name="SongEdit" Visibility="Collapsed" AcceptsReturn="True" AcceptsTab="False" FontSize="16" FontFamily="{DynamicResource titleFont}" TextWrapping="Wrap" Padding="14,11" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxLength="250000" SpellCheck.IsEnabled="False" IsUndoEnabled="True"/>
+     <TextBlock x:Name="SongHint" Visibility="Collapsed" Foreground="{DynamicResource muted}" IsHitTestVisible="False" TextWrapping="Wrap" LineHeight="26" Margin="18,16" FontSize="15" Text="Вставь слова песни сюда через Ctrl+V&#10;или нажми «Вставить» внизу.&#10;&#10;Обычный текст можно листать вручную.&#10;Строки с метками [00:12.50] подсвечиваются под музыку."/>
+    </Grid>
+    <TextBlock x:Name="SongNote" Foreground="{DynamicResource muted}" Grid.Row="3" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    <Grid Grid.Row="4">
+     <DockPanel x:Name="SongEditBar">
+      <Button x:Name="SongDone" DockPanel.Dock="Right" Style="{StaticResource primary}" Content="Готово" Width="91" ToolTip="Сохранить и читать  ·  Ctrl+Enter"/>
+      <Button x:Name="SongPaste" Content="Вставить" Style="{StaticResource rim}" Margin="0,0,7,0" ToolTip="Вставить текст из буфера в место курсора"/>
+      <Button x:Name="SongStamp" Content="Метка  F8" Style="{StaticResource rim}" Margin="0,0,7,0" ToolTip="Поставить время песни у текущей строки и перейти к следующей"/>
+      <Button x:Name="SongUndo" Content="↶" FontSize="20" Padding="6,2" ToolTip="Отменить правку  ·  Ctrl+Z"/>
+      <Button x:Name="SongRestore" Content="Вернуть" FontSize="12" Padding="4,3" ToolTip="Восстановить предыдущую сохранённую версию"/>
+      <Grid/>
+     </DockPanel>
+     <DockPanel x:Name="SongReadBar" Visibility="Collapsed">
+      <Button x:Name="SongChange" DockPanel.Dock="Right" Style="{StaticResource rim}" Content="Изменить" Padding="8,3"/>
+      <Button x:Name="SongPlain" Content="Статично" Style="{StaticResource rim}" Margin="0,0,6,0" Padding="7,3" ToolTip="Переключить синхронизацию и обычный текст"/>
+      <Button x:Name="SongEarly" Content="−" FontSize="18" Padding="6,2" ToolTip="Показать слова раньше на 0,25 с"/>
+      <Button x:Name="SongShift" Content="0 с" Padding="3,3" ToolTip="Сбросить сдвиг текста"/>
+      <Button x:Name="SongLate" Content="+" FontSize="18" Padding="6,2" ToolTip="Показать слова позже на 0,25 с"/>
+      <Button x:Name="SongFollow" Content="К строке" FontSize="12" Padding="4,3" ToolTip="Вернуть автопрокрутку"/>
+      <Grid/>
+     </DockPanel>
+    </Grid>
+   </Grid>
+  </Border>
+
+ </Grid>
+ <Border Grid.Row="3" Background="{DynamicResource t111112}" BorderBrush="{DynamicResource t2A2A2D}" BorderThickness="0,1">
+  <Grid Margin="26,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Button x:Name="Shuffle" ToolTip="Случайный порядок  ·  S" Padding="8,12"><Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" Data="M0,3 L4,3 14,17 21,17 M17,13 L21,17 17,21 M0,17 L4,17 8,12 M12,7 L15,3 21,3 M17,0 L21,3 17,7"/></Button>
+    <Button x:Name="Prev" ToolTip="Предыдущий  ·  Ctrl+←" Margin="5,0" Padding="9,13"><Path Fill="{DynamicResource tF2F0EB}" Data="M0 0h3v18h-3z M18,0 L4,9 18,18Z"/></Button>
+    <Button x:Name="Play" Style="{StaticResource primary}" Width="56" Height="52" ToolTip="Воспроизведение / пауза  ·  Пробел"><Path x:Name="PlayIcon" Fill="{DynamicResource t0B0B0C}" Data="M0,0 L18,11 0,22 Z"/></Button>
+    <Button x:Name="Next" ToolTip="Следующий  ·  Ctrl+→" Margin="5,0" Padding="9,13"><Path Fill="{DynamicResource tF2F0EB}" Data="M15 0h3v18h-3z M0,0 L14,9 0,18Z"/></Button>
+    <Button x:Name="Repeat" ToolTip="Повтор одного трека  ·  R" Padding="8,12"><Path Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.8" Data="M1,10 V7 Q1,4 5,4 H20 L16,0 M20,4 L16,8 M20,11 V14 Q20,17 16,17 H1 L5,21 M1,17 L5,13"/></Button>
+   </StackPanel>
+   <Grid Grid.Column="1" Margin="23,0,20,0" VerticalAlignment="Center">
+    <Grid.RowDefinitions><RowDefinition Height="22"/><RowDefinition Height="26"/></Grid.RowDefinitions>
+    <DockPanel><TextBlock x:Name="Elapsed" Foreground="{DynamicResource hot}" Text="00:00" FontSize="13"/><TextBlock x:Name="Duration" Foreground="{DynamicResource tB2B0B0}" Text="00:00" FontSize="13" HorizontalAlignment="Right"/></DockPanel>
+    <Slider x:Name="Seek" Grid.Row="1" Maximum="1" ToolTip="Перемотка  ·  ← / →"/>
+    <TextBlock x:Name="SeekAscii" Grid.Row="1" Foreground="{DynamicResource hot}" VerticalAlignment="Center" TextAlignment="Center" IsHitTestVisible="False"/>
+   </Grid>
+   <DockPanel Grid.Column="2" VerticalAlignment="Center">
+    <Button x:Name="Mute" Content="VOL" ToolTip="Выключить звук  ·  M" Padding="4,6" FontSize="13"/>
+    <TextBlock x:Name="Level" DockPanel.Dock="Right" Width="34" FontSize="12" TextAlignment="Right" VerticalAlignment="Center"/>
+    <Grid><Slider x:Name="Vol" Margin="6,0,0,0" Maximum="100" ToolTip="Громкость"/>
+    <TextBlock x:Name="VolAscii" Foreground="{DynamicResource hot}" VerticalAlignment="Center" TextAlignment="Center" IsHitTestVisible="False"/></Grid>
+   </DockPanel>
+  </Grid>
+ </Border>
+ <DockPanel Grid.Row="4" Margin="29,0">
+  <Button x:Name="Pending" DockPanel.Dock="Left" Foreground="{DynamicResource hot}" Padding="6,1" Margin="0,2,12,2" ToolTip="Повторить поиск для пропущенных записей" Visibility="Collapsed"/>
+  <TextBlock Text="■" Foreground="{DynamicResource hot}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+  <TextBlock DockPanel.Dock="Right" Style="{StaticResource cap}" Text="↑↓ выбор   Q очередь   F2 эффекты   F1 помощь" Margin="18,0,0,0"/>
+  <TextBlock x:Name="Status" Style="{StaticResource cap}" Text="Готово" TextTrimming="CharacterEllipsis"/>
+ </DockPanel>
+ </Grid></Border>
+</Window>
+
