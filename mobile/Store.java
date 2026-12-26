@@ -71,12 +71,12 @@ final class Store {
      catch(Exception ignored){}finally{tags.release();}
     }
    }
-   fresh.remove("FragmentRepair1");write(stage,fresh);
+   fresh.remove("FragmentRepair2");FragmentedAudio.scan(fresh,stage,false);write(stage,fresh);
    synchronized(Store.class){
     File old=new File(root.getParent(),"previous");erase(old);
     if(!root.renameTo(old))throw new IOException("Ошибка записи");
     if(!stage.renameTo(root)){old.renameTo(root);throw new IOException("Ошибка перемещения");}
-    db=fresh;FragmentedAudio.migrate();rev++;message="Перенесено треков: "+a.length();erase(old);
+    db=fresh;rev++;message="Перенесено треков: "+a.length();erase(old);
    }
   }finally{erase(stage);}
  }
@@ -112,7 +112,7 @@ final class Store {
   File dst=file(name);MediaMetadataRetriever reader=new MediaMetadataRetriever();boolean ok=false;
   try{
    try(FileOutputStream out=new FileOutputStream(dst)){copy(in,out,536870912);}
-   if(name.endsWith(".m4a"))FragmentedAudio.repair(dst);reader.setDataSource(dst.getPath());
+   if(FragmentedAudio.supports(name))FragmentedAudio.repair(dst);reader.setDataSource(dst.getPath());
    if(!"yes".equals(reader.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO)))throw new IOException("Нет аудиодорожки");
    JSONObject t=new JSONObject();t.put("Id",id);t.put("FileName",name);t.put("Source",url.isEmpty()?"Телефон":new URL(url).getHost());t.put("Url",url);
    t.put("Title",tag(reader,7,filename.replaceFirst("\\.[^.]+$","")));t.put("Artist",tag(reader,2,""));t.put("Genre",tag(reader,6,""));t.put("Length",Double.parseDouble(tag(reader,9,"0"))/1000);

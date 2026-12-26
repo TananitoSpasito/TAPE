@@ -1,0 +1,28 @@
+name: Publish TAPE 4.3
+on:
+  push:
+    branches: [main]
+    paths: ['TAPE-4.3.apk', '.github/workflows/release-4.3.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'TananitoSpasito/TAPE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify tested artifacts and publish v4.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          echo '9d9baf084f3ffe57346653508c6100011dac0c8f3a9d5fa30a13c68a4477d969  TAPE-4.3.apk' > SHA256SUMS.txt
+          echo '1545e6e507899cda9058f522f0de2da5945335be699f4437dff6894fd46c26ca  TAPE-Windows-3.3.zip' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          if gh release view v4.3 >/dev/null 2>&1; then exit 0; fi
+          git archive --format=zip -o TAPE-4.3-source.zip HEAD README.md LICENSE RELEASE-4.3.md mobile windows
+          sha256sum TAPE-4.3-source.zip >> SHA256SUMS.txt
+          gh release create v4.3 --target "$GITHUB_SHA" --title 'TAPE 4.3 • Android' --notes-file RELEASE-4.3.md TAPE-4.3.apk TAPE-4.3-source.zip TAPE-Windows-3.3.zip SHA256SUMS.txt

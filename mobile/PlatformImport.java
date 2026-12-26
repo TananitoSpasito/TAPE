@@ -119,6 +119,7 @@ final class PlatformImport {
    String artist=field(d,"subtitle");JSONArray a=d.optJSONArray("artists");
    if(a!=null&&a.length()>0&&a.optJSONObject(0)!=null)artist=field(a.getJSONObject(0),"name");
    JSONObject w=new JSONObject().put("title",field(d,"title","name")).put("artist",artist).put("seconds",d.optDouble("duration",0)/1000).put("url","https://open.spotify.com/track/"+key);
+   if(rows.length()>1)TransferMeter.begin(i+1,Math.min(100,rows.length()));
    job.report("Spotify · "+(i+1)+" / "+rows.length());
    String local=job.existing(field(w,"url"));
    synchronized(Store.class){

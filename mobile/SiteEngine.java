@@ -51,7 +51,7 @@ final class SiteEngine {
  private void once(List<String> args,Result sink)throws Exception{
   prepare();if(job.cancelled)return;
   List<String> argv=new ArrayList<>(Arrays.asList(new File(nativeDir,"libpython.so").getPath(),"-B",new File(home,"yt-dlp").getPath(),
-   "--ignore-config","--no-plugin-dirs","--no-cache-dir","--no-progress","--no-warnings","--no-colors","--socket-timeout","15","--retries","1","--fragment-retries","1","--extractor-retries","1","--js-runtimes","quickjs:"+new File(nativeDir,"libqjs.so")));
+   "--ignore-config","--no-plugin-dirs","--no-cache-dir","--progress","--newline","--progress-delta","0.3","--progress-template","download:TAPE|%(progress.downloaded_bytes)s|%(progress.total_bytes)s|%(progress.total_bytes_estimate)s|%(progress.eta)s|%(progress.fragment_index)s|%(progress.fragment_count)s|%(info.playlist_index)s|%(info.playlist_count)s|%(info.n_entries)s","--no-warnings","--no-colors","--socket-timeout","15","--retries","1","--fragment-retries","1","--extractor-retries","1","--js-runtimes","quickjs:"+new File(nativeDir,"libqjs.so")));
   argv.addAll(args);
   ProcessBuilder pb=new ProcessBuilder(argv).directory(scratch).redirectErrorStream(true);
   Map<String,String> env=pb.environment();env.put("LD_LIBRARY_PATH",home+"/usr/lib:"+nativeDir);
@@ -64,6 +64,7 @@ final class SiteEngine {
   try(BufferedReader in=new BufferedReader(new InputStreamReader(p.getInputStream(),"UTF-8"))){
    String line;
    while(!job.cancelled&&(line=in.readLine())!=null){
+    if(line.startsWith("TAPE|")){TransferMeter.parse(line);continue;}
     if(line.startsWith("{")){sink.accept(new JSONObject(line));count++;}
     else if(line.contains("Unable to extract client id")||line.contains("record layer failure")||line.contains("timed out")||line.contains("Unable to download webpage"))reason="Ошибка соединения с площадкой";
     else if(line.contains("Sign in")||line.contains("login"))reason="Площадка требует вход";

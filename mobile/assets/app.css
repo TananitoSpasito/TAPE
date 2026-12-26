@@ -64,3 +64,38 @@ article input,article textarea{margin:6px 0}textarea{height:34vh;line-height:1.5
 .now .row>small{flex:none}.now #vol{min-width:0;flex:1}.now .row>button{flex:none}
 
 .recording{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);height:auto;white-space:normal;padding:13px 6px;line-height:1.35;overflow-wrap:anywhere}.recording small{color:var(--ac);margin-top:6px;opacity:1}
+#transfer{display:block;flex:none;width:100%;min-height:0;padding:7px 17px;background:var(--bg);font:12px monospace;text-align:left;color:var(--ac);border-radius:0}
+#transfer i{display:block;background:#8884;height:5px;margin-top:6px;overflow:hidden}
+#transfer b{display:block;height:100%;background:var(--ac);transition:width .32s linear}
+#transfer.waiting b{animation:pending 1.25s ease-in-out infinite alternate}
+@keyframes pending{to{transform:translateX(230%)}}
+#modal.preview{background:transparent}#modal.preview article{background:transparent}#modal.preview article>*:not(.bar):not(#wallOpacity){opacity:.08}
+#modal.preview #wallOpacity{opacity:1;filter:drop-shadow(0 1px 4px #000)}
+#wallOpacity{width:100%}
+.type1 .sep:before,.type1 h1:before{content:'// ';color:var(--ac)}
+.type1 .action,.type1 .tile,.type1 .mini{border-radius:3px;border-left:3px solid var(--ac)}
+.type1 .item{border-bottom:1px dashed #8886}
+.type1 .hero{border:1px dashed var(--ac);padding:5px}
+.type1 nav .on{border-top:2px solid var(--ac)}
+.type2{--line:#8888;--panel:transparent}
+.type2 .brand{display:none}
+.type2 header strong:before{content:'> ';color:var(--ac)}
+.type2 header,.type2 nav,.type2 .mini,.type2 .item{border-block:1px dashed var(--ac)}
+.type2 .item{border-top:none}
+.type2 .cover,.type2 .mini img,.type2 .tile img{filter:grayscale(1) contrast(1.25);border:1px solid var(--ac)}
+.type2 .soft,.type2 .action,.type2 article,.type2 .tile,.type2 input:not([type=range]),.type2 textarea{border:1px dashed var(--ac)}
+.type2 .accent{border:1px solid var(--ac);background:var(--ac);color:var(--ink)}
+.type2 .sep:before{content:'+-- '}.type2 .sep:after{content:' --+'}
+.type2 .action{padding:10px 9px}
+.type2 .glyph{font:bold 15px monospace;white-space:nowrap;display:inline-block}
+.type2 .action .glyph{width:39px;color:var(--ac);margin-right:5px;text-align:center}
+.type2 nav .glyph{margin-bottom:6px}.type2 nav button{font-size:10px;padding-inline:0}
+.type2 .hero{border:2px double var(--ac);padding:4px}
+.type2 .controls .big .glyph{font-size:23px}
+.type2 #transfer i{background-image:repeating-linear-gradient(90deg,transparent 0 6px,var(--bg) 6px 9px)}
+.type2 #transfer b{background:repeating-linear-gradient(90deg,var(--ac) 0 6px,transparent 6px 9px)}
+.type2 .bar h1,.type1 .bar h1{font-size:19px;overflow-wrap:anywhere}
+.type2 .item strong{font-size:14px}
+.type2 .item.hot:before{content:'>';color:var(--ac)}
+.type2 nav button.on{background:var(--ac);color:var(--ink)}
+

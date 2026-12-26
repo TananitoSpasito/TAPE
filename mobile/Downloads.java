@@ -39,12 +39,13 @@ public class Downloads extends Service {
  }
  void report(String msg){status=msg;getSystemService(NotificationManager.class).notify(21,notice(msg));}
  void run(ArrayList<String> urls,String name,boolean alt,String picked){
+  urls=new ArrayList<>(new LinkedHashSet<>(urls));TransferMeter.reset(urls.size());
   int n=0,added=0,skipped=0;String reason="";
   JSONArray ids=new JSONArray();PlatformImport sites=new PlatformImport(this,ids,alt);
   try{
    for(String url:new LinkedHashSet<>(urls)){
     if(cancelled)break;
-    status="Загрузка "+(++n)+" / "+urls.size();
+    TransferMeter.begin(++n,urls.size());status="Загрузка "+n+" / "+urls.size();
     getSystemService(NotificationManager.class).notify(21,notice(status));
     try{
      if(picked!=null){
@@ -64,8 +65,10 @@ public class Downloads extends Service {
      if(type!=null&&type.toLowerCase(Locale.ROOT).startsWith("text/"))throw new IOException("Нужна ссылка на аудиофайл");
      if(current.getContentLengthLong()>536870912L)throw new IOException("Лимит 512 МБ");
      String filename=Uri.parse(url).getLastPathSegment();
+     final long max=current.getContentLengthLong();
      try(InputStream in=new FilterInputStream(current.getInputStream()){
-       public int read(byte[] b,int off,int len)throws IOException{if(cancelled)throw new IOException();return super.read(b,off,len);}
+       long received;
+       public int read(byte[] b,int off,int len)throws IOException{if(cancelled)throw new IOException();int read=super.read(b,off,len);if(read>0)TransferMeter.direct(received+=read,max);return read;}
      }){Store.add(in,filename==null?"Audio":filename,url);}
      ids.put(existing(url));added++;
     }catch(Exception e){reason=e instanceof IOException&&e.getMessage()!=null&&e.getMessage().matches("HTTP [0-9]+|Нужна ссылка на аудиофайл|Лимит 512 МБ")?e.getMessage():"Проверьте сеть и формат файла";}

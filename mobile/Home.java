@@ -24,7 +24,7 @@ public class Home extends Activity {
   public void onServiceDisconnected(ComponentName c){}
  };
  public void onCreate(Bundle state){
-  super.onCreate(state);Store.init(this);jobs.execute(FragmentedAudio::migrate);setVolumeControlStream(AudioManager.STREAM_MUSIC);
+  super.onCreate(state);Store.init(this);job(FragmentedAudio::migrate);setVolumeControlStream(AudioManager.STREAM_MUSIC);
   bound=bindService(new Intent(this,Player.class),connection,BIND_AUTO_CREATE);
   getWindow().setStatusBarColor(Color.BLACK);getWindow().setNavigationBarColor(Color.BLACK);
   FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(Color.BLACK);frame.setFitsSystemWindows(true);
@@ -38,7 +38,7 @@ public class Home extends Activity {
     Uri uri=r.getUrl();String n=uri.getLastPathSegment();
     try{
      if("tape.local".equals(uri.getHost())){
-      if("index.html".equals(n)||"app.js".equals(n)||"app.css".equals(n))return new WebResourceResponse(n.endsWith("js")?"text/javascript":n.endsWith("css")?"text/css":"text/html","utf-8",getAssets().open(n));
+      if("plain.svg".equals(n))return new WebResourceResponse("image/svg+xml","utf-8",getAssets().open(n));if("index.html".equals(n)||"app.js".equals(n)||"app.css".equals(n))return new WebResourceResponse(n.endsWith("js")?"text/javascript":n.endsWith("css")?"text/css":"text/html","utf-8",getAssets().open(n));
       if(n!=null&&n.endsWith(".jpg")&&Store.valid(n))return new WebResourceResponse("image/jpeg",null,new FileInputStream(Store.file(n)));
      }
     }catch(Exception ignored){}
@@ -101,6 +101,8 @@ public class Home extends Activity {
   @JavascriptInterface public String status(){
    JSONObject st=new JSONObject();
    synchronized(Store.class){Store.put(st,"rev",Store.rev);Store.put(st,"busy",busy||Downloads.active);Store.put(st,"progress",Downloads.status);if(!Downloads.active&&!Downloads.choice.isEmpty()){Store.put(st,"choice",Downloads.choice);Downloads.choice="";}Store.put(st,"shared",shared);shared="";Store.put(st,"msg",Store.message);Store.message="";}
+   if(Downloads.active)Store.put(st,"meter",TransferMeter.snapshot());
+   else if(FragmentedAudio.checking>0){Store.put(st,"repair",FragmentedAudio.checking);Store.put(st,"count",FragmentedAudio.total);}
    Player p=Player.live;
    if(p!=null){Engine e=p.engine;Store.put(st,"id",p.id);Store.put(st,"playing",p.playing);Store.put(st,"shuffle",p.shuffle);Store.put(st,"repeat",p.repeat);
     Store.put(st,"pos",e==null?0:e.position);Store.put(st,"duration",e==null?0:e.duration);Store.put(st,"ready",e!=null);
@@ -162,4 +164,5 @@ public class Home extends Activity {
   }
  }
 }
+
 
