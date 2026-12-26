@@ -1,6 +1,6 @@
 package app.tape.mobile;
 import android.app.*;
-import android.os.*;
+import android.os.*;import java.lang.Process;
 import android.content.*;
 import android.net.Uri;
 import java.util.*;
@@ -11,7 +11,7 @@ import org.json.*;
 public class Downloads extends Service {
  static volatile boolean active;
  static volatile String status="";
- volatile boolean cancelled;
+ volatile Process process; volatile boolean cancelled;
  volatile HttpURLConnection current;
  Notification notice(String text){
   Intent open=new Intent(this,Home.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -22,14 +22,14 @@ public class Downloads extends Service {
  }
  public IBinder onBind(Intent i){return null;}
  public int onStartCommand(Intent i,int flags,int id){
-  if(i==null||"stop".equals(i.getAction())){cancelled=true;if(!active)stopSelf();return START_NOT_STICKY;}
+  if(i==null||"stop".equals(i.getAction())){cancelled=true;Process child=process;if(child!=null)child.destroyForcibly();if(!active)stopSelf();return START_NOT_STICKY;}
   if(active)return START_NOT_STICKY;
   getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("imports","Загрузки",NotificationManager.IMPORTANCE_LOW));
   active=true;cancelled=false;startForeground(21,notice("Подключение…"));
-  new Thread(()->run(i.getStringArrayListExtra("urls"),i.getStringExtra("name"))).start();
+  new Thread(()->run(i.getStringArrayListExtra("urls"),i.getStringExtra("name"),i.getBooleanExtra("alt",false))).start();
   return START_NOT_STICKY;
  }
- public void onTimeout(int id,int type){cancelled=true;stopSelf();}
+ public void onTimeout(int id,int type){cancelled=true;Process child=process;if(child!=null)child.destroyForcibly();stopSelf();}
  String existing(String url)throws Exception{
   synchronized(Store.class){
    JSONArray songs=Store.db.getJSONArray("Songs");
@@ -37,9 +37,10 @@ public class Downloads extends Service {
   }
   return null;
  }
- void run(ArrayList<String> urls,String name){
+ void report(String msg){status=msg;getSystemService(NotificationManager.class).notify(21,notice(msg));}
+ void run(ArrayList<String> urls,String name,boolean alt){
   int n=0,added=0,skipped=0;String reason="";
-  JSONArray ids=new JSONArray();
+  JSONArray ids=new JSONArray();PlatformImport sites=new PlatformImport(this,ids,alt);
   try{
    for(String url:new LinkedHashSet<>(urls)){
     if(cancelled)break;
@@ -48,6 +49,12 @@ public class Downloads extends Service {
     try{
      String known=existing(url);
      if(known!=null){ids.put(known);skipped++;continue;}
+     String svc=PlatformImport.service(url);
+     if(!svc.isEmpty()){
+      try{if(svc.equals("Spotify"))sites.spotify(url);else sites.extract(url,null);}
+      catch(Exception ex){String msg=ex.getMessage();reason=msg!=null&&msg.matches("[а-яА-ЯёЁa-zA-Z ,·]{1,90}")?msg:svc+" · Не удалось получить запись";}
+      continue;
+     }
      current=Store.connect(url);
      String type=current.getContentType();
      if(type!=null&&type.toLowerCase(Locale.ROOT).startsWith("text/"))throw new IOException("Нужна ссылка на аудиофайл");
@@ -60,14 +67,22 @@ public class Downloads extends Service {
     }catch(Exception e){reason=e instanceof IOException&&e.getMessage()!=null&&e.getMessage().matches("HTTP [0-9]+|Нужна ссылка на аудиофайл|Лимит 512 МБ")?e.getMessage():"Проверьте сеть и формат файла";}
     finally{if(current!=null)current.disconnect();current=null;}
    }
+   if(name.isEmpty()&&urls.size()==1)name=sites.list;
    if(!name.isEmpty()&&ids.length()>0)synchronized(Store.class){
     JSONArray lists=Store.db.getJSONArray("Lists");
+    String base=name;int suffix=1;
+    for(int index=0;index<lists.length();index++){
+     if(name.equals(lists.getJSONObject(index).optString("Name"))){name=base+" ("+(++suffix)+")";index=-1;}
+    }
     lists.put(new JSONObject().put("Name",name).put("Ids",ids));Store.save();Store.rev++;
    }
   }catch(Exception e){reason="Не удалось создать плейлист";}
   finally{
-   synchronized(Store.class){Store.message=(cancelled?"Отменено. ":"")+"Добавлено: "+added+(skipped>0?" · Уже есть: "+skipped:"")+(reason.isEmpty()||cancelled?"":" · "+reason);}
+   added+=sites.added;skipped+=sites.known;
+   synchronized(Store.class){Store.rev++;Store.message=(sites.missing>0?"Не найдено: "+sites.missing+" · ":"")+(cancelled?"Отменено. ":"")+"Добавлено: "+added+(skipped>0?" · Уже есть: "+skipped:"")+(reason.isEmpty()||cancelled?"":" · "+reason);}
    status="";active=false;stopForeground(true);stopSelf();
   }
  }
 }
+
+

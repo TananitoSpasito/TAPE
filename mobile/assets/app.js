@@ -56,7 +56,7 @@ function draw(){
  mini();
  if(page==='more')return more();
  if(!db.Songs.length&&page!=='lists'){
- main.innerHTML='<div class=welcome>'+cover(null)+'<div class=sep>TAPE   //   ANDROID</div><h1>Твоя музыка</h1><p class=sub>Скачай по ссылке или выбери аудио<br>в памяти телефона.</p></div>'+btn('url',icon('link')+'　Загрузить по ссылке','accent btn')+btn('files',icon('folder')+'　Выбрать музыку','soft btn')+btn('restore','Восстановить из ZIP','btn');return}
+ main.innerHTML='<div class=welcome>'+cover(null)+'<div class=sep>TAPE   //   ANDROID</div><h1>Твоя музыка</h1><p class=sub>YouTube · SoundCloud · Spotify<br>или файлы с телефона.</p></div>'+btn('url',icon('link')+'　Загрузить по ссылке','accent btn')+btn('files',icon('folder')+'　Выбрать музыку','soft btn')+btn('restore','Восстановить из ZIP','btn');return}
  if(page==='lists')return albums();if(page==='lyrics')return lyrics();if(page==='player')return player();
  let title=list===-2?'Очередь':list===-3?'Подборка':list<0?'Медиатека':db.Lists[list].Name;
  main.innerHTML='<div class=bar><h1 class=ellipsis>'+esc(title)+'</h1>'+btn('sort','↕ '+['Порядок','Жанр','Название','Платформа','Новые'][sort],'soft')+'</div><input id=search type=search placeholder="Поиск по песням, жанрам и платформам" value="'+esc(search)+'"><div class=bar style="margin:10px 0 3px"><span class=tiny id=total></span><div>'+btn('filter','Фильтр',list===-3?'on':'')+(list===-2?btn('clearq','Очистить'):list>=0?btn('delList',icon('trash')):btn("newList","＋ Список"))+'</div></div><div id=rows></div>';tracks();
@@ -88,7 +88,7 @@ function player(){
 function play(t,arr){if(!t)return;db.Last=t.Id;cmd('play',JSON.stringify({id:t.Id,ids:arr.map(s=>s.Id)}))}
 function toggle(){let t=current();if(st.ready)cmd('toggle');else if(t){let a=getRows();play(t,a.includes(t)?a:db.Songs)}}
 function more(){
- main.innerHTML='<h1>Настройки</h1><div class=sep>ПЛЕЕР</div>'+act('fx','more','Эффекты и 5 наборов')+act('theme','image','Оформление и ASCII')+act('stats','stats','Статистика')+act('notify','now','Уведомления плеера')+'<div class=sep>МЕДИАТЕКА</div>'+act('files','folder','Добавить с телефона')+act('url','link','Загрузки и ссылки')+act('restore','zip','Импорт архива TAPE')+act('backup','save','Сохранить резервную копию')+'<p class=sub style="margin-top:20px">TAPE 4.0  /  Android<br>Треки и тексты хранятся на устройстве.</p>';
+ main.innerHTML='<h1>Настройки</h1><div class=sep>ПЛЕЕР</div>'+act('fx','more','Эффекты и 5 наборов')+act('theme','image','Оформление и ASCII')+act('stats','stats','Статистика')+act('notify','now','Уведомления плеера')+'<div class=sep>МЕДИАТЕКА</div>'+act('files','folder','Добавить с телефона')+act('url','link','Загрузки и ссылки')+act('restore','zip','Импорт архива TAPE')+act('backup','save','Сохранить резервную копию')+'<p class=sub style="margin-top:20px">TAPE 4.1  /  Android<br>Треки и тексты хранятся на устройстве.</p>';
 }
 function showInfo(t){
  sel=t;popup(t.Title,'<p class=sub>'+esc([t.Artist,t.Genre,t.Source].filter(Boolean).join(' · '))+'</p>'+act('playNow','play','Воспроизвести')+act('enqueue','queue','В очередь')+act('put','disc','В плейлист')+act('edit','edit','Изменить данные')+act('wordSong','text','Текст песни')+(t.Url?act('source','link','Открыть источник'):'')+(t.AudioUrl?act('sourceAudio','link','Источник аудио'):'')+(list>=0||list===-2?act('unlink','trash','Убрать из списка'):'')+act('remove','trash','Убрать из медиатеки'))
@@ -150,36 +150,35 @@ function animate(){
 function links(value=''){
  db.Links=db.Links||[];
  popup('Загрузки', (st.progress?'<p class=on id=dlstate>'+esc(st.progress)+'</p>'+btn('cancelDL','Остановить','soft btn'):'')+
- '<label>Аудио или список ссылок<textarea id=urls style="height:108px" placeholder="https://…/track.mp3" maxlength=60000></textarea></label>'+
+ '<label>Трек, плейлист или список ссылок<textarea id=urls style="height:108px" placeholder="YouTube, SoundCloud, Spotify, HTTPS" maxlength=60000></textarea></label>'+
  '<label>Плейлист · необязательно<input id=group maxlength=70 placeholder="Название нового плейлиста"></label>'+
- '<p class=sub>До 100 прямых HTTPS-ссылок, по одной в строке. Скачивай только разрешённые файлы. Страницы Spotify, YouTube и SoundCloud сохраняются как закладки без аудио.</p>'+
- btn('download','Добавить','accent btn')+act('files','folder','Выбрать аудио на телефоне')+
- (db.Links.length?'<div class=sep>ЗАКЛАДКИ</div>':'')+db.Links.map((u,i)=>'<div class=row>'+btn('openLink:'+i,esc(u.replace(/^https:\/\//,'')),'grow ellipsis soft')+btn('dropLink:'+i,icon('trash'))+'</div>').join(''));
+ '<p class=sub>YouTube и SoundCloud · до 100 доступных записей. Spotify · подбор по названию, исполнителю и длительности. Возможны другие версии. Загружай только записи, которые тебе разрешено сохранять.</p><label class=row><input type=checkbox id=altSource style="width:22px;height:22px;flex:none">Искать аудио для Spotify на YouTube и SoundCloud</label>'+
+ btn('download','Загрузить','accent btn')+act('files','folder','Выбрать аудио на телефоне')+
+ (db.PendingTracks&&db.PendingTracks.length?'<div class=sep>НЕ НАЙДЕНО · ПОВТОРИТЬ</div>':'')+(db.PendingTracks||[]).map((w,i)=>btn('retrySite:'+i,esc('↻ '+w.artist+' — '+w.title),'soft btn ellipsis')).join('')+(db.Links.length?'<div class=sep>ЗАКЛАДКИ</div>':'')+db.Links.map((u,i)=>'<div class=row>'+btn('retryLink:'+i,icon('link'))+btn('openLink:'+i,esc(u.replace(/^https:\/\//,'')),'grow ellipsis soft')+btn('dropLink:'+i,icon('trash'))+'</div>').join(''));
  $('#urls').value=value;
 }
 function fetchLinks(){
  let data=$('#urls').value.split(/\r?\n/).filter(x=>!x.trim().startsWith('#')).join('\n');
- let urls=[...new Set(data.match(/https:\/\/[^\s<>"']+/g)||[])],files=[],marks=[];
+ let urls=[...new Set(data.match(/https:\/\/[^\s<>"']+/g)||[])],files=[];
  if(!urls.length||urls.length>100)return toast('Укажи от 1 до 100 ссылок HTTPS');
  for(let link of urls){
   let u;try{u=new URL(link)}catch(e){return toast('Проверь адрес')}
   if(u.username||u.password)return toast('Ссылки с паролем не поддерживаются');
-  if(/(^|\.)(spotify\.com|spotify\.link|youtu\.be|youtube\.com|soundcloud\.com|snd\.sc)$/.test(u.hostname))marks.push(link);
-  else files.push(link)
+  files.push(link)
  }
- if(marks.length){db.Links=[...new Set([...marks,...db.Links])];patch('Links');toast('Закладки сохранены в «Загрузках»')}
- if(files.length){Tape.download(JSON.stringify(files),$('#group').value.trim());close()}else links()
+
+ if(files.length){Tape.download(JSON.stringify(files),$('#group').value.trim(),$('#altSource').checked);close()}else links()
 }
 
 function pulse(){
  let old=st;st=JSON.parse(Tape.status());
  if(st.msg)toast(st.msg);if(st.busy!==old.busy)$('header strong').innerHTML=st.busy?'TAPE <em>···</em>':'TAPE <em>//</em>';
- if(st.rev!==rev){let init=rev<0;rev=st.rev;load();if(!init&&!st.progress){list=-1;queue=[];filter=[];search='';page='songs';close()}draw()}
+ if(st.rev!==rev&&!editor){let init=rev<0;rev=st.rev;load();if(!init&&!st.progress){list=-1;queue=[];filter=[];search='';page='songs';close()}draw()}
  else if(old.id!==st.id){if(st.id)db.Last=st.id;mini();if(page==='lyrics'||page==='player')draw();if(page==='songs'&&$('#rows'))tracks()}
  else if(st.playing!==old.playing||st.shuffle!==old.shuffle||st.repeat!==old.repeat){
  $$('[data-a="toggle"]').forEach(b=>b.innerHTML=icon(st.playing?'pause':'play'));for(let k of ['shuffle','repeat'])if($('[data-a="'+k+'"]'))$('[data-a="'+k+'"]').classList.toggle('on',!!st[k]);
  }
- if(st.shared)links(st.shared);if($('#dlstate'))$('#dlstate').textContent=st.progress||'';
+ if(st.shared)links(st.shared);if(st.progress){$('header strong').textContent='TAPE ↓';$('header strong').dataset.a='url'}else delete $('header strong').dataset.a;if($('#dlstate'))$('#dlstate').textContent=st.progress||'';
  animate()
 }
 function go(a){
@@ -191,6 +190,8 @@ function go(a){
  case 'url':links();break;
  case 'download':fetchLinks();break;
  case 'cancelDL':Tape.cancelDownload();close();break;
+ case 'retryLink':links(db.Links[i]);break;
+ case 'retrySite':links(db.PendingTracks[i].url);$('#altSource').checked=true;break;
  case 'openLink':cmd('open',db.Links[i]);break;
  case 'dropLink':db.Links.splice(i,1);patch('Links');links();break;
  case 'files':case 'restore':case 'wall':case 'backup':close();cmd('pick',({restore:1,files:2,wall:3,backup:4})[k]);break;

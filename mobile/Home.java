@@ -118,13 +118,13 @@ public class Home extends Activity {
    if(type.equals("notify")){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},66);return;}
    if(Player.live!=null)Player.live.command(type,payload);
   });}
-  @JavascriptInterface public void download(String json,String name){
+  @JavascriptInterface public void download(String json,String name,boolean alt){
    runOnUiThread(()->{try{
     if(busy||Downloads.active){toast("Уже идёт импорт");return;}
     JSONArray a=new JSONArray(json);ArrayList<String> urls=new ArrayList<>();
     if(a.length()<1||a.length()>100)throw new Exception();
     for(int j=0;j<a.length();j++){String link=a.getString(j);URL u=new URL(link);if(!link.startsWith("https://")||u.getHost().isEmpty()||u.getUserInfo()!=null||link.length()>4096)throw new Exception();urls.add(link);}
-    startForegroundService(new Intent(Home.this,Downloads.class).putStringArrayListExtra("urls",urls).putExtra("name",name));
+    startForegroundService(new Intent(Home.this,Downloads.class).putStringArrayListExtra("urls",urls).putExtra("name",name).putExtra("alt",alt));
    }catch(Exception e){toast("Проверьте ссылки HTTPS");}});
   }
   @JavascriptInterface public void cancelDownload(){runOnUiThread(()->{if(Downloads.active)startService(new Intent(Home.this,Downloads.class).setAction("stop"));});}
