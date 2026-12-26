@@ -24,7 +24,7 @@ public class Home extends Activity {
   public void onServiceDisconnected(ComponentName c){}
  };
  public void onCreate(Bundle state){
-  super.onCreate(state);Store.init(this);setVolumeControlStream(AudioManager.STREAM_MUSIC);
+  super.onCreate(state);Store.init(this);jobs.execute(FragmentedAudio::migrate);setVolumeControlStream(AudioManager.STREAM_MUSIC);
   bound=bindService(new Intent(this,Player.class),connection,BIND_AUTO_CREATE);
   getWindow().setStatusBarColor(Color.BLACK);getWindow().setNavigationBarColor(Color.BLACK);
   FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(Color.BLACK);frame.setFitsSystemWindows(true);
@@ -100,7 +100,7 @@ public class Home extends Activity {
   @JavascriptInterface public String load(){synchronized(Store.class){return Store.db.toString();}}
   @JavascriptInterface public String status(){
    JSONObject st=new JSONObject();
-   synchronized(Store.class){Store.put(st,"rev",Store.rev);Store.put(st,"busy",busy||Downloads.active);Store.put(st,"progress",Downloads.status);Store.put(st,"shared",shared);shared="";Store.put(st,"msg",Store.message);Store.message="";}
+   synchronized(Store.class){Store.put(st,"rev",Store.rev);Store.put(st,"busy",busy||Downloads.active);Store.put(st,"progress",Downloads.status);if(!Downloads.active&&!Downloads.choice.isEmpty()){Store.put(st,"choice",Downloads.choice);Downloads.choice="";}Store.put(st,"shared",shared);shared="";Store.put(st,"msg",Store.message);Store.message="";}
    Player p=Player.live;
    if(p!=null){Engine e=p.engine;Store.put(st,"id",p.id);Store.put(st,"playing",p.playing);Store.put(st,"shuffle",p.shuffle);Store.put(st,"repeat",p.repeat);
     Store.put(st,"pos",e==null?0:e.position);Store.put(st,"duration",e==null?0:e.duration);Store.put(st,"ready",e!=null);
@@ -127,6 +127,19 @@ public class Home extends Activity {
     startForegroundService(new Intent(Home.this,Downloads.class).putStringArrayListExtra("urls",urls).putExtra("name",name).putExtra("alt",alt));
    }catch(Exception e){toast("Проверьте ссылки HTTPS");}});
   }
+  @JavascriptInterface public void choose(String spotify,int index){
+   runOnUiThread(()->{if(busy||Downloads.active){toast("Дождитесь завершения загрузки");return;}
+    try{synchronized(Store.class){
+     JSONArray pending=Store.db.getJSONArray("PendingTracks");
+     for(int j=0;j<pending.length();j++){JSONObject track=pending.getJSONObject(j);
+      if(!spotify.equals(track.getString("url")))continue;
+      String url=track.getJSONArray("options").getJSONObject(index).getString("url");
+      if(!url.startsWith("https://")||!spotify.startsWith("https://open.spotify.com/track/"))throw new IOException();
+      startForegroundService(new Intent(Home.this,Downloads.class).putStringArrayListExtra("urls",new ArrayList<>(Collections.singletonList(url))).putExtra("name","").putExtra("picked",track.toString()));return;
+     }
+    }}catch(Exception e){toast("Запросите список повторно");}
+   });
+  }
   @JavascriptInterface public void cancelDownload(){runOnUiThread(()->{if(Downloads.active)startService(new Intent(Home.this,Downloads.class).setAction("stop"));});}
   @JavascriptInterface public void findWords(String id){
    JSONObject t=Store.song(id);if(t==null)return;
@@ -149,3 +162,4 @@ public class Home extends Activity {
   }
  }
 }
+

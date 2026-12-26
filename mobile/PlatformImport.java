@@ -12,6 +12,7 @@ final class PlatformImport {
  final boolean alternatives;
  String list="";
  int added,known,missing;
+ String choice="";
  PlatformImport(Downloads owner,JSONArray set,boolean alt){job=owner;ids=set;alternatives=alt;engine=new SiteEngine(job);}
  static String service(String u)throws Exception{
   String h=new URL(u).getHost().toLowerCase(Locale.ROOT);
@@ -127,17 +128,19 @@ final class PlatformImport {
     }
    }
    if(local!=null){known++;include(local);resolved(field(w,"url"));continue;}
-   if(alternatives&&find(w)){resolved(field(w,"url"));continue;}
-   missing++;
+   if(alternatives&&find(w,kind.equals("track"))){resolved(field(w,"url"));continue;}
+   if(job.cancelled)break;
+   if(w.has("options"))choice=field(w,"url");else missing++;
    synchronized(Store.class){
     JSONArray pending=Store.db.optJSONArray("PendingTracks");
     if(pending==null){pending=new JSONArray();Store.db.put("PendingTracks",pending);}
-    boolean seen=false;for(int j=0;j<pending.length();j++)if(pending.getJSONObject(j).optString("url").equals(w.optString("url")))seen=true;
+    boolean seen=false;for(int j=0;j<pending.length();j++)if(pending.getJSONObject(j).optString("url").equals(w.optString("url"))){if(w.has("options")){pending.put(j,w.put("list",list));Store.save();Store.rev++;}seen=true;}
     if(!seen){pending.put(w.put("list",list));Store.save();Store.rev++;}
    }
   }
  }
- boolean find(JSONObject w){
+ boolean find(JSONObject w,boolean single){
+  JSONArray options=new JSONArray();
   if(field(w,"artist").isEmpty()||field(w,"title").isEmpty())return false;
   for(String prefix:new String[]{"ytsearch4:","scsearch4:"}){
    if(job.cancelled)return false;
@@ -145,8 +148,11 @@ final class PlatformImport {
     List<String> hits=new ArrayList<>();
     engine.run(Arrays.asList("--flat-playlist","--skip-download","--print","%(.{title,artist,channel,uploader,url,webpage_url,duration})j","--",prefix+field(w,"artist")+" "+field(w,"title")),d->{
       String url=field(d,"webpage_url","url");
-      if(url.startsWith("https://")&&matches(w,field(d,"title"),field(d,"artist","channel","uploader"),d.optDouble("duration",0)))hits.add(url);
+      if(single&&url.startsWith("https://")&&!service(url).isEmpty()){
+       options.put(new JSONObject().put("url",url).put("title",field(d,"title")).put("artist",field(d,"artist","channel","uploader")).put("duration",d.optDouble("duration",0)).put("source",service(url)));
+      }else if(!single&&url.startsWith("https://")&&matches(w,field(d,"title"),field(d,"artist","channel","uploader"),d.optDouble("duration",0)))hits.add(url);
     });
+    if(single&&options.length()>0)Store.put(w,"options",options);
     if(!hits.isEmpty()&&!job.cancelled){int before=added;extract(hits.get(0),w);if(added>before)return true;}
    }catch(Exception ignored){}
   }

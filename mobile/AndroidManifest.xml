@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.tape.mobile" android:versionCode="5" android:versionName="4.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.tape.mobile" android:versionCode="6" android:versionName="4.2">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -14,4 +14,5 @@
 </activity><service android:name=".Downloads" android:foregroundServiceType="dataSync" android:exported="false"/>
 <service android:name=".Player" android:foregroundServiceType="mediaPlayback" android:exported="false"/>
 </application></manifest>
+
 

@@ -10,7 +10,7 @@ import org.json.*;
 
 public class Downloads extends Service {
  static volatile boolean active;
- static volatile String status="";
+ static volatile String status="",choice="";
  volatile Process process; volatile boolean cancelled;
  volatile HttpURLConnection current;
  Notification notice(String text){
@@ -26,7 +26,7 @@ public class Downloads extends Service {
   if(active)return START_NOT_STICKY;
   getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("imports","Загрузки",NotificationManager.IMPORTANCE_LOW));
   active=true;cancelled=false;startForeground(21,notice("Подключение…"));
-  new Thread(()->run(i.getStringArrayListExtra("urls"),i.getStringExtra("name"),i.getBooleanExtra("alt",false))).start();
+  new Thread(()->run(i.getStringArrayListExtra("urls"),i.getStringExtra("name"),i.getBooleanExtra("alt",false),i.getStringExtra("picked"))).start();
   return START_NOT_STICKY;
  }
  public void onTimeout(int id,int type){cancelled=true;Process child=process;if(child!=null)child.destroyForcibly();stopSelf();}
@@ -38,7 +38,7 @@ public class Downloads extends Service {
   return null;
  }
  void report(String msg){status=msg;getSystemService(NotificationManager.class).notify(21,notice(msg));}
- void run(ArrayList<String> urls,String name,boolean alt){
+ void run(ArrayList<String> urls,String name,boolean alt,String picked){
   int n=0,added=0,skipped=0;String reason="";
   JSONArray ids=new JSONArray();PlatformImport sites=new PlatformImport(this,ids,alt);
   try{
@@ -47,6 +47,10 @@ public class Downloads extends Service {
     status="Загрузка "+(++n)+" / "+urls.size();
     getSystemService(NotificationManager.class).notify(21,notice(status));
     try{
+     if(picked!=null){
+      JSONObject w=new JSONObject(picked);
+      sites.extract(url,w);if(sites.added+sites.known>0)sites.resolved(w.getString("url"));continue;
+     }
      String known=existing(url);
      if(known!=null){ids.put(known);skipped++;continue;}
      String svc=PlatformImport.service(url);
@@ -79,8 +83,8 @@ public class Downloads extends Service {
   }catch(Exception e){reason="Не удалось создать плейлист";}
   finally{
    added+=sites.added;skipped+=sites.known;
-   synchronized(Store.class){Store.rev++;Store.message=(sites.missing>0?"Не найдено: "+sites.missing+" · ":"")+(cancelled?"Отменено. ":"")+"Добавлено: "+added+(skipped>0?" · Уже есть: "+skipped:"")+(reason.isEmpty()||cancelled?"":" · "+reason);}
-   status="";active=false;stopForeground(true);stopSelf();
+   synchronized(Store.class){Store.rev++;Store.message=!sites.choice.isEmpty()?"Выбери запись для скачивания":(sites.missing>0?"Не найдено: "+sites.missing+" · ":"")+(cancelled?"Отменено. ":"")+"Добавлено: "+added+(skipped>0?" · Уже есть: "+skipped:"")+(reason.isEmpty()||cancelled?"":" · "+reason);}
+   status="";stopForeground(true);stopSelf();active=false;if(!cancelled)choice=sites.choice;
   }
  }
 }

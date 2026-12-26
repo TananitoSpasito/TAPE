@@ -62,3 +62,5 @@ article input,article textarea{margin:6px 0}textarea{height:34vh;line-height:1.5
 .swatch{border:2px solid var(--line);margin:3px;flex:1}
 @media (min-width:700px){main,article{width:100%;max-width:760px;margin:0 auto}.item{padding:10px}}
 .now .row>small{flex:none}.now #vol{min-width:0;flex:1}.now .row>button{flex:none}
+
+.recording{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);height:auto;white-space:normal;padding:13px 6px;line-height:1.35;overflow-wrap:anywhere}.recording small{color:var(--ac);margin-top:6px;opacity:1}

@@ -88,7 +88,7 @@ function player(){
 function play(t,arr){if(!t)return;db.Last=t.Id;cmd('play',JSON.stringify({id:t.Id,ids:arr.map(s=>s.Id)}))}
 function toggle(){let t=current();if(st.ready)cmd('toggle');else if(t){let a=getRows();play(t,a.includes(t)?a:db.Songs)}}
 function more(){
- main.innerHTML='<h1>Настройки</h1><div class=sep>ПЛЕЕР</div>'+act('fx','more','Эффекты и 5 наборов')+act('theme','image','Оформление и ASCII')+act('stats','stats','Статистика')+act('notify','now','Уведомления плеера')+'<div class=sep>МЕДИАТЕКА</div>'+act('files','folder','Добавить с телефона')+act('url','link','Загрузки и ссылки')+act('restore','zip','Импорт архива TAPE')+act('backup','save','Сохранить резервную копию')+'<p class=sub style="margin-top:20px">TAPE 4.1  /  Android<br>Треки и тексты хранятся на устройстве.</p>';
+ main.innerHTML='<h1>Настройки</h1><div class=sep>ПЛЕЕР</div>'+act('fx','more','Эффекты и 5 наборов')+act('theme','image','Оформление и ASCII')+act('stats','stats','Статистика')+act('notify','now','Уведомления плеера')+'<div class=sep>МЕДИАТЕКА</div>'+act('files','folder','Добавить с телефона')+act('url','link','Загрузки и ссылки')+act('restore','zip','Импорт архива TAPE')+act('backup','save','Сохранить резервную копию')+'<p class=sub style="margin-top:20px">TAPE 4.2  /  Android<br>Треки и тексты хранятся на устройстве.</p>';
 }
 function showInfo(t){
  sel=t;popup(t.Title,'<p class=sub>'+esc([t.Artist,t.Genre,t.Source].filter(Boolean).join(' · '))+'</p>'+act('playNow','play','Воспроизвести')+act('enqueue','queue','В очередь')+act('put','disc','В плейлист')+act('edit','edit','Изменить данные')+act('wordSong','text','Текст песни')+(t.Url?act('source','link','Открыть источник'):'')+(t.AudioUrl?act('sourceAudio','link','Источник аудио'):'')+(list>=0||list===-2?act('unlink','trash','Убрать из списка'):'')+act('remove','trash','Убрать из медиатеки'))
@@ -154,7 +154,7 @@ function links(value=''){
  '<label>Плейлист · необязательно<input id=group maxlength=70 placeholder="Название нового плейлиста"></label>'+
  '<p class=sub>YouTube и SoundCloud · до 100 доступных записей. Spotify · подбор по названию, исполнителю и длительности. Возможны другие версии. Загружай только записи, которые тебе разрешено сохранять.</p><label class=row><input type=checkbox id=altSource style="width:22px;height:22px;flex:none">Искать аудио для Spotify на YouTube и SoundCloud</label>'+
  btn('download','Загрузить','accent btn')+act('files','folder','Выбрать аудио на телефоне')+
- (db.PendingTracks&&db.PendingTracks.length?'<div class=sep>НЕ НАЙДЕНО · ПОВТОРИТЬ</div>':'')+(db.PendingTracks||[]).map((w,i)=>btn('retrySite:'+i,esc('↻ '+w.artist+' — '+w.title),'soft btn ellipsis')).join('')+(db.Links.length?'<div class=sep>ЗАКЛАДКИ</div>':'')+db.Links.map((u,i)=>'<div class=row>'+btn('retryLink:'+i,icon('link'))+btn('openLink:'+i,esc(u.replace(/^https:\/\//,'')),'grow ellipsis soft')+btn('dropLink:'+i,icon('trash'))+'</div>').join(''));
+ (db.PendingTracks&&db.PendingTracks.length?'<div class=sep>SPOTIFY · ВЫБРАТЬ ИЛИ ПОВТОРИТЬ</div>':'')+(db.PendingTracks||[]).map((w,i)=>btn('retrySite:'+i,esc('↻ '+w.artist+' — '+w.title),'soft btn ellipsis')).join('')+(db.Links.length?'<div class=sep>ЗАКЛАДКИ</div>':'')+db.Links.map((u,i)=>'<div class=row>'+btn('retryLink:'+i,icon('link'))+btn('openLink:'+i,esc(u.replace(/^https:\/\//,'')),'grow ellipsis soft')+btn('dropLink:'+i,icon('trash'))+'</div>').join(''));
  $('#urls').value=value;
 }
 function fetchLinks(){
@@ -170,6 +170,12 @@ function fetchLinks(){
  if(files.length){Tape.download(JSON.stringify(files),$('#group').value.trim(),$('#altSource').checked);close()}else links()
 }
 
+let pickedTrack=null;
+function pickRecording(w){
+ if(!w||!w.options||!w.options.length)return;
+ pickedTrack=w;
+ popup("Выбери запись","<h3>"+esc(w.title)+"</h3><p class=sub>"+esc(w.artist)+" · "+time(w.seconds)+" · Spotify</p><p class=sub>Источник аудио указан под названием. Нажми на запись для загрузки.</p>"+w.options.map((o,i)=>btn("chooseRecording:"+i,"<span>"+esc(o.title)+"<small>"+esc(o.source+" · "+o.artist)+" · "+time(o.duration)+"</small></span>","recording")).join("")+btn("refreshRecording","Повторить поиск","btn soft"));
+}
 function pulse(){
  let old=st;st=JSON.parse(Tape.status());
  if(st.msg)toast(st.msg);if(st.busy!==old.busy)$('header strong').innerHTML=st.busy?'TAPE <em>···</em>':'TAPE <em>//</em>';
@@ -178,7 +184,7 @@ function pulse(){
  else if(st.playing!==old.playing||st.shuffle!==old.shuffle||st.repeat!==old.repeat){
  $$('[data-a="toggle"]').forEach(b=>b.innerHTML=icon(st.playing?'pause':'play'));for(let k of ['shuffle','repeat'])if($('[data-a="'+k+'"]'))$('[data-a="'+k+'"]').classList.toggle('on',!!st[k]);
  }
- if(st.shared)links(st.shared);if(st.progress){$('header strong').textContent='TAPE ↓';$('header strong').dataset.a='url'}else delete $('header strong').dataset.a;if($('#dlstate'))$('#dlstate').textContent=st.progress||'';
+ if(st.choice){load();pickRecording((db.PendingTracks||[]).find(w=>w.url===st.choice))}if(st.shared)links(st.shared);if(st.progress){$('header strong').textContent='TAPE ↓';$('header strong').dataset.a='url'}else delete $('header strong').dataset.a;if($('#dlstate'))$('#dlstate').textContent=st.progress||'';
  animate()
 }
 function go(a){
@@ -191,7 +197,9 @@ function go(a){
  case 'download':fetchLinks();break;
  case 'cancelDL':Tape.cancelDownload();close();break;
  case 'retryLink':links(db.Links[i]);break;
- case 'retrySite':links(db.PendingTracks[i].url);$('#altSource').checked=true;break;
+ case 'chooseRecording':Tape.choose(pickedTrack.url,i);close();break;
+ case 'refreshRecording':links(pickedTrack.url);$('#altSource').checked=true;break;
+ case 'retrySite':if(db.PendingTracks[i].options){pickRecording(db.PendingTracks[i]);break}links(db.PendingTracks[i].url);$('#altSource').checked=true;break;
  case 'openLink':cmd('open',db.Links[i]);break;
  case 'dropLink':db.Links.splice(i,1);patch('Links');links();break;
  case 'files':case 'restore':case 'wall':case 'backup':close();cmd('pick',({restore:1,files:2,wall:3,backup:4})[k]);break;
